@@ -1,1 +1,14 @@
+# Windows Active Directory+Virtualization Lab
 
+## Overview
+  This project is an at-home virtualized Windows Server 2025 and Windows 11 Pro client setup built for the purpose of learning: Active Directory, Virtualization on Linux, Systems Administration, Help Desk Experience, Troubleshooting, Networking, and Group Policy Management.
+With this project, my goal was to establish a practice environment where employees utilize resources managed through a domain, to accurately reproduce real-world scenarios with technical difficulties. Another goal of mine was to gain proficiency in virtualization on Linux, as well as the ability to configure firewall settings to accommodate said virtualization. 
+
+  The environment that I constructed was a dual-VM setup including: QEMU/KVM, libvirt, and virt-manager displaying a Windows Server 2025 VM, as well as a Windows 11 Pro Client VM. Additionally, in this virtualized space, I created and configured a company network, multiple groups, multiple users, and policies to regulate them. 
+During this lab, I was hoping to develop the skills needed to: virtualize Windows on Linux, ensure full functionality of each VM workstation, simulate IT environments, provide troubleshooting and fixes to daily technical difficulties, and to manage and set up policies for users. 
+The completed lab demonstrates the implementation of creating, managing and enforcing group policies, regulating and configuring a server domain, establishing a static IP, troubleshooting DHCP scope issues, managing password issues and account lockouts, setting user/group specific permissions, creating and managing shared network folders and their respective permissions, creating firewall exceptions, and troubleshooting network complications. 
+
+## Homelab Architecture
+The host desktop computer running the lab is using Arch Linux. The virtualization technologies utilized are: QEMU, KVM, libvirt, dnsmasq and virt-manager. These were manually installed and configured using the Arch wiki, as well as utilizing package manager software. One of the VMs is a Windows Server 2025 named DC01, and its role was to play as the Domain Controller, designated to troubleshooting technical issues and creating/managing policies. The second VM is a Windows 11 Pro computer named CLIENT01, designed to be the user computer at a company, simulating an HR employee and an IT technician. The VMs communicate through libvirt's virtual NAT network. Multiple specific exceptions in my host UFW had to be made to allow specific ports to be forwarded through the designated bridges without compromising security. Without these exceptions, attempting to connect to each other or the internet would fail. The server VM was given a static IP and DNS configuration, and the client was assigned its IP through libvirt's DHCP service, provided by dnsmasq. 
+
+## Linux Virtualization & Networking 
